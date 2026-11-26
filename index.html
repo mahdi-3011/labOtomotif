@@ -109,16 +109,16 @@
     <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2"></div>
 
     <!-- 1. LOGIN VIEW -->
+    <!-- 1. LOGIN VIEW -->
     <div id="view-login"
-        class="h-screen w-screen flex items-center justify-center bg-auto-dark bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
-        <div class="glass-panel p-8 rounded-2xl shadow-2xl w-full max-w-md text-white fade-in">
-            <div class="text-center mb-8">
-                <img src="image/logo.png" alt="Logo Bengkel" class="w-70 mx-auto mb-4">
-                <!-- <i class="fa-solid fa-car-side text-5xl text-auto-orange mb-4"></i> -->
-                <h1 class="text-2xl font-bold uppercase tracking-wider">Lab Bengkel Teknik Otomotif</h1>
+        class="min-h-screen w-screen overflow-y-auto flex flex-col items-center justify-center py-6 px-4 bg-auto-dark bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+        <div class="glass-panel my-auto p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-md text-white fade-in">
+            <div class="text-center mb-5">
+                <img src="image/logo.png" alt="Logo Bengkel" class="w-44 sm:w-56 mx-auto mb-3">
+                <h1 class="text-xl sm:text-2xl font-bold uppercase tracking-wider">Lab Bengkel Rekayasa Otomotif</h1>
                 <p class="text-auto-silver text-sm">Sistem Penyimpanan Sementara</p>
             </div>
-            <form id="form-login" class="space-y-6">
+            <form id="form-login" class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium mb-1">Username</label>
                     <div class="relative">
@@ -136,17 +136,61 @@
                     </div>
                 </div>
                 <button type="submit"
-                    class="w-full bg-auto-orange hover:bg-auto-orangedark text-white font-bold py-3 rounded-lg transition shadow-lg shadow-orange-500/30">
+                    class="w-full bg-auto-orange hover:bg-auto-orangedark text-white font-bold py-2.5 rounded-lg transition shadow-lg shadow-orange-500/30">
                     MASUK KE SISTEM <i class="fa-solid fa-arrow-right ml-2"></i>
                 </button>
             </form>
-            <div class="mt-6 text-center text-xs text-slate-400">
+            <!-- Link untuk pindah ke Form Registrasi -->
+            <div id="link-to-register" class="mt-4 text-center text-sm text-auto-silver">
+                Belum punya akun? 
+                <button type="button" onclick="App.toggleAuthMode('register')" class="text-auto-orange font-semibold hover:underline">
+                    Daftar Mahasiswa
+                </button>
+            </div>
+
+            <!-- Form Registrasi Mahasiswa (Tersembunyi secara default) -->
+            <form id="form-register" class="space-y-3 hidden">
+                <h2 class="text-lg font-bold text-center text-white mb-2 uppercase tracking-wide">Registrasi Mahasiswa</h2>
+                <div>
+                    <label class="block text-sm font-medium text-auto-silver mb-1">Nama Lengkap</label>
+                    <input type="text" id="reg-nama" required placeholder="Contoh: Budi Santoso"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-4 text-white placeholder-slate-400 focus:outline-none focus:border-auto-orange transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-auto-silver mb-1">Username</label>
+                    <input type="text" id="reg-username" required placeholder="Buat username unik"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-4 text-white placeholder-slate-400 focus:outline-none focus:border-auto-orange transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-auto-silver mb-1">Password</label>
+                    <input type="password" id="reg-password" required minlength="4" placeholder="Minimal 4 karakter"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-4 text-white placeholder-slate-400 focus:outline-none focus:border-auto-orange transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-auto-silver mb-1">Konfirmasi Password</label>
+                    <input type="password" id="reg-confirm" required placeholder="Ulangi password"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-4 text-white placeholder-slate-400 focus:outline-none focus:border-auto-orange transition">
+                </div>
+                <button type="submit" class="w-full bg-auto-orange hover:bg-auto-orangedark text-white font-bold py-2.5 rounded-lg transition shadow-lg shadow-orange-500/30">
+                    DAFTAR SEKARANG
+                </button>
+                <div class="mt-3 text-center text-sm text-auto-silver">
+                    Sudah punya akun? 
+                    <button type="button" onclick="App.toggleAuthMode('login')" class="text-auto-orange font-semibold hover:underline">
+                        Login di sini
+                    </button>
+                </div>
+            </form>
+            <div class="mt-5 text-center text-xs text-slate-400 space-y-0.5">
                 <p>Default Admin: admin / admin</p>
                 <p>Default Tamu: tamu / tamu</p>
                 <p>Default Password admin/tamu: 123</p>
             </div>
         </div>
     </div>
+```[cite: 8, 9, 10]
+
+Silakan simpan file dan muat ulang (*refresh*) browser Anda, lalu cek kembali apakah bagian bawah halaman login dan form registrasi sudah tampil penuh tanpa terpotong.
 
     <!-- 2. MAIN APP LAYOUT (Admin & Tamu) -->
     <div id="view-app" class="h-screen w-screen flex hidden bg-slate-100">
@@ -753,6 +797,68 @@
                     UI.toast('Username/Password salah atau akun dinonaktifkan!', 'error');
                 }
             },
+            toggleAuthMode: (mode) => {
+                const formLogin = document.getElementById('form-login');
+                const linkToReg = document.getElementById('link-to-register');
+                const formReg = document.getElementById('form-register');
+
+                if (mode === 'register') {
+                    formLogin.classList.add('hidden');
+                    linkToReg.classList.add('hidden');
+                    formReg.classList.remove('hidden');
+                } else {
+                    formReg.classList.add('hidden');
+                    formLogin.classList.remove('hidden');
+                    linkToReg.classList.remove('hidden');
+                }
+            },
+
+            register: () => {
+                const nama = document.getElementById('reg-nama').value.trim();
+                const username = document.getElementById('reg-username').value.trim();
+                const password = document.getElementById('reg-password').value;
+                const confirm = document.getElementById('reg-confirm').value;
+
+                if (password !== confirm) {
+                    return UI.toast('Konfirmasi password tidak cocok!', 'error');
+                }
+
+                const users = DB.getTable('users');
+                
+                // Cek apakah username sudah dipakai
+                const isExist = users.some(u => u.username.toLowerCase() === username.toLowerCase());
+                if (isExist) {
+                    return UI.toast('Username sudah terdaftar, gunakan yang lain!', 'error');
+                }
+
+                // Buat data user baru (role disamakan dengan akun tamu/mahasiswa)
+                // const newUser = {
+                //     id: 'USR-' + Date.now(),
+                //     nama: nama,
+                //     username: username,
+                //     password: password,
+                //     role: 'tamu' // PENTING: Pastikan huruf besar/kecilnya sama dengan role di initDB() Anda
+                // };
+                // Buat data user baru (sertakan status: 'active' agar bisa login)
+                const newUser = {
+                    id: 'USR-' + Date.now(),
+                    nama: nama,
+                    username: username,
+                    password: password,
+                    role: 'tamu',
+                    hp: '-',
+                    email: '-',
+                    status: 'active',
+                    created: new Date().toISOString()
+                };
+
+                users.push(newUser);
+                DB.saveTable('users', users);
+
+                UI.toast('Registrasi berhasil! Silakan login dengan akun baru Anda.', 'success');
+                document.getElementById('form-register').reset();
+                App.toggleAuthMode('login');
+            },
 
             logout: () => {
                 DB.addLog('Logout dari sistem');
@@ -1175,8 +1281,19 @@
                             options: ['Pending', 'Disimpan', 'Diambil', 'Terlambat']
                         }],
                         actions: ['edit', 'delete'],
+                        // MULAI PASTE DARI SINI
+                        customActions: [{
+                            title: 'Cetak Struk',
+                            icon: 'fa-solid fa-print',
+                            class: 'text-green-500 hover:text-green-700',
+                            action: 'Modules.Global.cetakStruk',
+                            condition: (row) => true
+                        }],
+                        // SAMPAI SINI
                         onEdit: 'Modules.Admin.editStatusPenyimpanan',
-                        onDelete: 'Modules.Admin.deletePenyimpanan'
+                        // actions: ['edit', 'delete'],
+                        // onEdit: 'Modules.Admin.editStatusPenyimpanan',
+                        // onDelete: 'Modules.Admin.deletePenyimpanan'
                     });
                 },
 
@@ -1506,6 +1623,13 @@
                                 class: 'text-slate-500 hover:text-slate-700',
                                 action: 'Modules.Tamu.detailTitip',
                                 condition: (row) => true
+                            },
+                            {
+                                title: 'Cetak Bukti',
+                                icon: 'fa-solid fa-print',
+                                class: 'text-green-500 hover:text-green-700',
+                                action: 'Modules.Global.cetakStruk',
+                                condition: (row) => row.status !== 'Pending'
                             }
                         ]
                     });
@@ -1704,8 +1828,68 @@
                     DB.saveTable('notifikasi', filtered);
                     Modules.Global.renderNotifikasi();
                     UI.toast('Notifikasi dibersihkan');
-                }
-            },
+                },
+            // Pastikan ada koma dari fungsi sebelumnya
+                cetakStruk: (id) => {
+                    const data = DB.getTable('penyimpanan').find(p => p.id === id);
+                    if (!data) return UI.toast('Data tidak ditemukan', 'error');
+
+                    const printWin = window.open('', '_blank', 'width=800,height=600');
+                    const html = `
+                        <!DOCTYPE html>
+                        <html>
+                        <head>
+                            <title>Bukti Penitipan - ${data.id}</title>
+                            <style>
+                                body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 40px; color: #1e293b; }
+                                .header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 20px; margin-bottom: 20px; }
+                                .title { font-size: 24px; font-weight: bold; text-transform: uppercase; margin: 0 0 5px 0; }
+                                .subtitle { font-size: 14px; color: #64748b; margin: 0; }
+                                table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+                                th, td { padding: 10px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+                                th { width: 35%; color: #64748b; font-weight: normal; }
+                                td { font-weight: bold; }
+                                .footer { display: flex; justify-content: space-between; margin-top: 50px; text-align: center; }
+                                .sign-area { width: 200px; }
+                                .sign-line { border-bottom: 1px solid #000; margin-top: 60px; }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="header">
+                                <h1 class="title">Lab Bengkel Rekayasa Otomotif</h1>
+                                <p class="subtitle">BUKTI PENITIPAN SEMENTARA</p>
+                            </div>
+                            <table>
+                                <tr><th>ID Transaksi</th><td>${data.id}</td></tr>
+                                <tr><th>Nama Penitip</th><td>${data.namaUser}</td></tr>
+                                <tr><th>Barang Dititipkan</th><td>${data.namaBarang} (${data.jumlah} Unit)</td></tr>
+                                <tr><th>Kategori Barang</th><td>${data.kategori}</td></tr>
+                                <tr><th>Kondisi Awal</th><td>${data.kondisi}</td></tr>
+                                <tr><th>Tanggal Masuk</th><td>${Utils.formatDate(data.tglMasuk)}</td></tr>
+                                <tr><th>Estimasi Ambil</th><td>${Utils.formatDate(data.estimasiAmbil)}</td></tr>
+                                <tr><th>Status Saat Ini</th><td>${data.status}</td></tr>
+                            </table>
+                            <div class="footer">
+                                <div class="sign-area">
+                                    <p>Penitip,</p>
+                                    <div class="sign-line"></div>
+                                    <p>${data.namaUser}</p>
+                                </div>
+                                <div class="sign-area">
+                                    <p>Petugas / Admin,</p>
+                                    <div class="sign-line"></div>
+                                    <p>.............................</p>
+                                </div>
+                            </div>
+                            <script>
+                                window.onload = () => { window.print(); };
+                            <\/script>
+                        </body>
+                        </html>
+                    `;
+                    printWin.document.write(html);
+                    printWin.document.close();
+                }},
 
             // ================= HELPERS =================
             Helpers: {
@@ -1720,6 +1904,17 @@
 
         // --- 7. INITIALIZE APP ON LOAD ---
         window.addEventListener('DOMContentLoaded', App.init);
+        // Setup Login Form
+                document.getElementById('form-login').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    App.login();
+                });
+
+                // TAMBAHKAN INI: Setup Register Form
+                document.getElementById('form-register').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    App.register();
+                });
     </script>
 </body>
 
